@@ -91,6 +91,11 @@ static void my_application_activate(GApplication* application) {
   fl_dart_project_set_dart_entrypoint_arguments(project, self->dart_entrypoint_arguments);
 
   FlView* view = fl_view_new(project);
+  // The Linux UI draws a 4px transparent gutter (rounded corners + shadow) in
+  // VirtualWindowFrame. FlView defaults to an opaque black background, which
+  // would show up as a black border; clear it so the desktop shows through.
+  const GdkRGBA transparent = {0.0, 0.0, 0.0, 0.0};
+  fl_view_set_background_color(view, &transparent);
   gtk_widget_show(GTK_WIDGET(view));
   gtk_container_add(GTK_CONTAINER(window), GTK_WIDGET(view));
 
